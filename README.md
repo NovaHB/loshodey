@@ -47,7 +47,7 @@ This is the part I think matters most, because catching these is the real job, n
 
 **A date gap that broke the commission rate logic.** I wanted the model to use the actual commission rate that applied at the time of each order, not just the seller's current rate, in case a seller's rate changed over time. But the test orders were all dated after the payout history ended, so there was no matching historical rate for any order. Rather than force a match that didn't exist, the model falls back to the seller's current rate and flags which one it used with a `commission_rate_source` column, so nothing is hidden.
 
-## What the data actually showed
+## What the data showed
 
 Two real findings came out of this that I didn't expect going in:
 
