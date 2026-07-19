@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: int_orders_with_sellers
+    description: Order lines joined to sellers, with GMV/net revenue calculated.
+    columns:
+      - name: seller_id
+        data_tests:
+          - not_null
+      - name: line_gmv
+        data_tests:
+          - not_null
+      - name: commission_rate_source
+        data_tests:
+          - accepted_values:
+              values: ['historical_payout', 'current_rate_fallback']
+
+  - name: int_seller_logistics
+    description: Shipment-level logistics costs joined to seller info.
+    columns:
+      - name: shipment_id
+        data_tests:
+          - unique
+          - not_null
+      - name: seller_id
+        data_tests:
+          - relationships:
+              to: ref('stg_sellers')
+              field: seller_id

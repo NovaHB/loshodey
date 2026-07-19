@@ -1,0 +1,20 @@
+# dbt
+loshodey/target/
+loshodey/dbt_packages/
+loshodey/logs/
+logs/
+
+# Generated data (regenerable via generate_seller_ledger.py)
+*.csv
+data/raw/
+
+# Credentials — defense in depth, even though the real keyfile lives
+# outside this folder entirely
+*.json
+!package.json
+
+# Environment / local tooling
+.claude/
+__pycache__/
+*.pyc
+.env

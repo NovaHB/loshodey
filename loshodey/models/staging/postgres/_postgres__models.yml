@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_sellers
+    description: One row per seller — seller_id is the business key, seller_name must also be unique (a duplicate name here previously caused a real vendor-matching bug).
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+      - name: seller_name
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_seller_payouts
+    description: One row per seller per month.
+    columns:
+      - name: payout_id
+        data_tests:
+          - unique
+          - not_null
+      - name: seller_id
+        data_tests:
+          - relationships:
+              to: ref('stg_sellers')
+              field: seller_id
+
+  - name: stg_logistics_costs
+    description: One row per shipment.
+    columns:
+      - name: shipment_id
+        data_tests:
+          - unique
+          - not_null
+      - name: seller_id
+        data_tests:
+          - relationships:
+              to: ref('stg_sellers')
+              field: seller_id

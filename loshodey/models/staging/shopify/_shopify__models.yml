@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_shopify_orders
+    description: One row per order — deduped from the line-item-grain raw table.
+    columns:
+      - name: order_number
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_shopify_order_lines
+    description: One row per line item — intentionally not deduped.
+    columns:
+      - name: order_number
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_shopify_orders')
+              field: order_number
+      - name: vendor
+        data_tests:
+          - not_null

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: loshodey
+    database: africa-growth-lens
+    schema: loshodey
+    tables:
+      - name: raw_shopify_orders
+      - name: raw_sellers
+      - name: raw_seller_payouts
+      - name: raw_logistics_costs
