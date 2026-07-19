@@ -35,7 +35,7 @@ This is ELT, not ETL. Data lands in BigQuery raw and untouched first, then gets 
 
 **Power BI** connects only to the marts, never the raw or staging tables. Import mode, two dashboard pages (Finance and Ops/Sales) plus a page of summary KPI cards.
 
-## Bugs I actually ran into (and how I found them)
+## Bugs I  ran into
 
 This is the part I think matters most, because catching these is the real job, not just writing SQL that runs without errors.
 
