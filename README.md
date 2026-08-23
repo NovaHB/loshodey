@@ -60,8 +60,3 @@ I'm including both of these as is, not smoothing them over, because a real analy
 
 Shopify Admin API, PostgreSQL (Docker), Python (requests, psycopg2), Google BigQuery, dbt Core, Power BI.
 
-## What's not done yet
-
-- Power BI formatting and design polish (the charts and numbers are correct, the layout needs work)
-- dbt docs site (auto-generated lineage/documentation)
-- Phase 2 sources I deliberately left out for now: Paystack/Stripe test payments, QuickBooks/Xero accounting data
